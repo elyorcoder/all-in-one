@@ -10,7 +10,7 @@ const App = () => {
 
   useEffect(() => {
     axios.get(api).then((res) => setData(res?.data?.Search));
-  }, null);
+  }, []);
 
   const costomName = (e) => {
     const item = e.target.value;
