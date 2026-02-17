@@ -6,6 +6,14 @@ const University = () => {
   const [name, setName] = useState("turkiye");
   const [data, setData] = useState(null);
 
+  const searchUniversity = (country) => {
+    axios
+      .get(`http://universities.hipolabs.com/search?country=${country}`)
+      .then((res) => {
+        setData(res?.data[0]);
+      });
+  };
+
   useEffect(() => {
     searchUniversity(name);
   }, []);
@@ -14,14 +22,6 @@ const University = () => {
     const item = e.target.value;
     setName(item);
     searchUniversity(item);
-  };
-
-  const searchUniversity = (country) => {
-    axios
-      .get(`http://universities.hipolabs.com/search?country=${country}`)
-      .then((res) => {
-        setData(res?.data[0]); 
-      });
   };
 
   return (
