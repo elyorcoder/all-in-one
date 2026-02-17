@@ -8,7 +8,7 @@ const Weather = () => {
 
   useEffect(() => {
     searchWeather(name);
-  }, []);
+  }, null);
 
   const costomName = (e) => {
     const item = e.target.value;

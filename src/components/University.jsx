@@ -8,7 +8,7 @@ const University = () => {
 
   useEffect(() => {
     searchUniversity(name);
-  }, []);
+  }, null);
 
   const costomName = (e) => {
     const item = e.target.value;
